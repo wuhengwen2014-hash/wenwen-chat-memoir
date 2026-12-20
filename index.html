@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>访问验证 · 回忆录</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#f5f7fa 0%,#e4e9f0 100%);color:#191919}
+.card{width:min(92vw,380px);background:#fff;border-radius:18px;padding:38px 30px;
+ box-shadow:0 12px 40px rgba(0,0,0,.08);text-align:center}
+.lock{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#e8f7ee;
+ display:flex;align-items:center;justify-content:center;font-size:30px}
+h1{font-size:19px;font-weight:600;margin-bottom:8px}
+p{font-size:13px;color:#888;margin-bottom:26px}
+input{width:100%;border:1.5px solid #ddd;border-radius:10px;padding:13px 14px;font-size:16px;
+ text-align:center;letter-spacing:4px;font-family:inherit;outline:none;transition:border .2s}
+input:focus{border-color:#07c160}
+button{width:100%;margin-top:16px;border:none;border-radius:10px;padding:13px;font-size:15px;
+ background:#07c160;color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
+button:active{background:#06ad56}
+.err{color:#e64340;font-size:12px;min-height:18px;margin-top:10px}
+</style></head><body>
+<div class="card">
+  <div class="lock">&#128274;</div>
+  <h1>私人回忆录</h1>
+  <p>请输入访问密码后查看</p>
+  <input id="pw" type="password" inputmode="numeric" placeholder="请输入密码" autocomplete="off">
+  <button id="go">进入</button>
+  <div class="err" id="err"></div>
+</div>
+<script>
+(function(){
+  try{ if(localStorage.getItem('wc_auth_20250405')==='1'){ location.replace('./chat.html'); return; } }catch(e){}
+  function submit(){
+    var v = document.getElementById('pw').value.trim();
+    if(parseInt(v,10) === 20250405){
+      try{ localStorage.setItem('wc_auth_20250405','1'); }catch(e){}
+      location.replace('./chat.html');
+    }else{
+      var e=document.getElementById('err'); e.textContent='密码不正确，请重试';
+      document.getElementById('pw').value=''; document.getElementById('pw').focus();
+    }
+  }
+  document.getElementById('go').addEventListener('click',submit);
+  document.getElementById('pw').addEventListener('keydown',function(ev){ if(ev.key==='Enter') submit(); });
+})();
+</script>
+</body></html>
