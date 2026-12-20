@@ -31,7 +31,7 @@ button:active{background:#06ad56}
 </div>
 <script>
 (function(){
-  try{ if(localStorage.getItem('wc_auth_20250405')==='1'){ location.replace('./chat.html'); return; } }catch(e){}
+  try{ if(localStorage.getItem('wc_auth_96388866')==='1'){ location.replace('./chat.html'); return; } }catch(e){}
   function submit(){
     var raw = document.getElementById('pw').value;
     // 逐字符提取数字（兼容全角/半角），拼成纯数字串后比较
@@ -41,8 +41,8 @@ button:active{background:#06ad56}
       if(code>=0xFF10 && code<=0xFF19) code -= 0xFEE0; // 全角转半角
       if(code>=48 && code<=57) digits += String.fromCharCode(code);
     }
-    if(digits === '20250405'){
-      try{ localStorage.setItem('wc_auth_20250405','1'); }catch(e){}
+    if(digits === '96388866'){
+      try{ localStorage.setItem('wc_auth_96388866','1'); }catch(e){}
       location.replace('./chat.html');
     }else{
       var e=document.getElementById('err'); e.textContent='密码不正确，请重试';
