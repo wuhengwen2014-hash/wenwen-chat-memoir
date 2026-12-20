@@ -37,7 +37,7 @@ button:active{background:#06ad56}
     // 全角数字转半角，剔除空格及任何非数字字符
     v = v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
     v = v.replace(/\D/g,'');
-    if(parseInt(v,10) === 20250405){
+    if(v === '20250405'){
       try{ localStorage.setItem('wc_auth_20250405','1'); }catch(e){}
       location.replace('./chat.html');
     }else{
