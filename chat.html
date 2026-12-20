@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><script>
 (function(){
+  if(location.search.indexOf('v=')<0){ location.replace('./chat.html?v=20261220b'); return; }
   try{ if(localStorage.getItem('wc_auth_96388866')!=='1'){ window.location.replace('./index.html'); } }
   catch(e){ window.location.replace('./index.html'); }
 })();
